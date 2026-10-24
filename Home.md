@@ -1,17 +1,29 @@
 # ESP32 Smart Clock Wiki
 
+Follow [local setup for Windows, macOS or Linux](Local-Setup) first. Run commands from your cloned repository root with the appropriate environment active. `CLOCK_DEVICE` means your actual USB port or network hostname/IP.
+
 This wiki contains the detailed project documentation. Keep `README.md` short and link here for the full setup and troubleshooting notes.
 
 ## Pages
 
-- [Hardware And Power](Hardware-And-Power.md)
-- [Install And Home Assistant](Install-And-Home-Assistant.md)
-- [Home Assistant Dashboard](Home-Assistant-Dashboard.md)
-- [Calendar And Announcements](Calendar-And-Announcements.md)
-- [Display Behavior](Display-Behavior.md)
-- [Audio And Music](Audio-And-Music.md)
-- [Logs And Troubleshooting](Logs-And-Troubleshooting.md)
-- [Development And Releases](Development-And-Releases.md)
+- [Local setup — Windows, macOS and Linux](Local-Setup)
+- [Home Assistant MCP](https://github.com/NirBY/ESP32_Smart_Clock/blob/main/docs/home-assistant-mcp/README.md)
+- [Wiring diagram](Wiring)
+
+- [Hardware And Power](Hardware-And-Power)
+- [Install And Home Assistant](Install-And-Home-Assistant)
+- [Home Assistant Dashboard](Home-Assistant-Dashboard)
+- [Calendar And Announcements](Calendar-And-Announcements)
+- [Display Behavior](Display-Behavior)
+- [Audio And Music](Audio-And-Music)
+- [Logs And Troubleshooting](Logs-And-Troubleshooting)
+- [Development And Releases](Development-And-Releases)
+
+- [Timer](Timer)
+- [Complete Wiring](Wiring)
+- [Parts and purchase links](Shopping-List)
+- [Gallery](Gallery)
+- [Home Assistant MCP](https://github.com/NirBY/ESP32_Smart_Clock/blob/main/docs/home-assistant-mcp/README.md)
 
 ## Firmware Options
 
@@ -40,37 +52,38 @@ If this is your first install, start with **ESPHome smart clock**.
 
 Compile ESPHome:
 
-```powershell
-cd Z:\workspace\esp32_smart_clock
+```sh
 esphome compile esphome-smart-clock.yaml
 ```
 
 Upload ESPHome:
 
-```powershell
+```sh
 esphome upload esphome-smart-clock.yaml
 ```
 
 Upload ESPHome over Wi-Fi by IP address:
 
-```powershell
-esphome upload esphome-smart-clock.yaml --device 192.168.1.99
+```sh
+esphome upload esphome-smart-clock.yaml --device CLOCK_DEVICE
 ```
 
 Open ESPHome logs:
 
-```powershell
-esphome logs esphome-smart-clock.yaml --device COM5
+```sh
+esphome logs esphome-smart-clock.yaml --device CLOCK_DEVICE
 ```
 
 Build PlatformIO hardware test:
 
-```powershell
+```sh
 pio run -e esp32dev
 ```
 
 Build Bluetooth speaker firmware:
 
-```powershell
+```sh
 pio run -e bluetooth_speaker
 ```
+
+For the isolated PlatformIO environment setup, see [the README](https://github.com/NirBY/ESP32_Smart_Clock/blob/main/README.md#common-commands).

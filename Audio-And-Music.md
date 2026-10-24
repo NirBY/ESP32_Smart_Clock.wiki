@@ -1,5 +1,7 @@
 # Audio And Music
 
+Follow [local setup for Windows, macOS or Linux](Local-Setup) first. Run commands from your cloned repository root with the appropriate environment active. `CLOCK_DEVICE` means your actual USB port or network hostname/IP.
+
 ## Current Audio Design
 
 Audio playback is configured for low-memory stability on a normal ESP32 without PSRAM. The stable ESPHome path is:
@@ -111,8 +113,9 @@ This is an alternate firmware. It replaces ESPHome, so Home Assistant, Wi-Fi sen
 
 Equivalent terminal commands:
 
-```powershell
-cd Z:\workspace\esp32_smart_clock
+```sh
+# Activate the separate PlatformIO environment from Local setup first.
+python -m pip install "platformio==6.2.0"
 pio run -e bluetooth_speaker
 pio run -e bluetooth_speaker -t upload
 ```
@@ -138,7 +141,7 @@ If audio is noisy:
 - Keep I2S wires short.
 - Add bulk capacitance near the amplifier.
 - Check that `DIN`, `BCLK`, and `LRCLK/WS` are not swapped.
-- Capture audio logs as described in [Logs And Troubleshooting](Logs-And-Troubleshooting.md).
+- Capture audio logs as described in [Logs And Troubleshooting](Logs-And-Troubleshooting).
 - Confirm what format Home Assistant is sending. The current ESPHome speaker pipeline is tuned for low-memory 16 kHz mono playback.
 
 Example automation trigger for playback failures:
